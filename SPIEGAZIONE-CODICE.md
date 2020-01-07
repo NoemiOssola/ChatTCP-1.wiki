@@ -19,10 +19,10 @@ Il thread con il compito di rimanere in ascolto su una determinata porta in atte
 
 Il SocketWorker è l' oggetto che si occupa di servire il client che si è connesso. Verrà generato un Worker per ogni client e successivamente verrà eseguito il Thread personale di ognuno di esso.
 
-NotaBene: E' necessario che ogni Worker vengano registrati in una lista (.addListener)
+NotaBene: E' necessario che ogni Workers vengano registrati in una lista (.addListener)
 
 3) RICEVERE MESSAGGI E INVIARLI
-
+Per far ciò devo richiedere l'invio a tutti i workers di inviare il messaggio al proprio client. Grazie a questo potranno leggere i vari messaggi.
 
 
 
