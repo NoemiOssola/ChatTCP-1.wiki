@@ -15,7 +15,7 @@ Per la gestione è necessario utilizzare un meccanismo di MultiThread,in modo ta
 
 **Cosa servono i Thread?**
 
-Il thread con il compito di rimanere in ascolto su una determinata porta in attesa di connessioni da parte di un client; il server, a ogni nuova connessione, provvede a istanziare un nuovo oggetto dedicato con il compito di mantenere la connessione client-server per tutta la durata del suo collegamento e di occuparsi di ricevere e spedire i messaggi.
+Il thread che si occupa di ricevere le connessioni dei client dunque, ha compito di rimanere in ascolto su una determinata porta in attesa di connessioni da parte di un client; il server, a ogni nuova connessione, provvede a istanziare un nuovo oggetto dedicato con il compito di mantenere la connessione client-server per tutta la durata del suo collegamento e di occuparsi di ricevere e spedire i messaggi.
 
 ## Cosa serve il SocketWorker?
 Il SocketWorker ha il compito di gestire la connessione di un Client al Server,elaborando il testo ricevuto dai vari Client e inoltrandolo a tutti coloro che sono connessi al Server.
@@ -30,9 +30,12 @@ Per far ciò devo richiedere l'invio a tutti i workers di inviare il messaggio a
 
 
 
-
-
-
-
-
 ###  _IL CLIENT_
+
+Il client ha solamente il compito di connettersi con il server, di rimanere in attesa di messaggi inviati dal server e, su richiesta dell’utente, deve inviare nuovi messaggi verso il server.
+
+Per far questo è obbligato a conoscere il numero di porta del server a cui vuole collegarsi, connettersi al socket e inviare il messaggio. E' possibile inoltre chiudere la connessione.
+
+## Come funziona il ricevimento?
+Per il ricevimento è necessario utilizzare una classe "runnable". Il Client ricevendo il messaggio, lo scriverà sul terminale.
+Per la ricezione è necessario
