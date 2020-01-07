@@ -1,36 +1,59 @@
-## Spiegazione del codice per il realizzamento di una chat TCP
+**Spiegazione del codice per il realizzamento di una chat TCP**
 
-### _IL SERVER_
+***
+
+
+# _IL SERVER_
 
 Il server ha il compito di ricevere i vari messaggi dai Client e inoltrarli a tutti, in modo tale che essi possano essere ricevuti da tutti.
 
 
 ## Cosa bisognare fare?
 
-1) CREARE IL SERVER 
+
+### **_1) CREARE IL SERVER_**
+
+
 Per garantire il funzionamento bisogna specificare il numero di porta, esso identificherà quale servizio il Server mette a disposizione. A tal punto, il Client quando deve accedere accedere ad un determinato servizio dovrà specificare
 
-2) ATTENDERE LE RICHIESTE DI CONNESSIONI DAI VARI CLIENTS.
+### **_2) ATTENDERE LE RICHIESTE DI CONNESSIONI DAI VARI CLIENTS._**
+
+
 Per la gestione è necessario utilizzare un meccanismo di MultiThread,in modo tale da riuscire a gestire tutti i client che vogliono utilizzare la chat e in conseguenza, inviare messaggi. 
 
-**Cosa servono i Thread?**
+
+***
+
+**_Cosa servono i Thread?_**
 
 Il thread che si occupa di ricevere le connessioni dei client dunque, ha compito di rimanere in ascolto su una determinata porta in attesa di connessioni da parte di un client; il server, a ogni nuova connessione, provvede a istanziare un nuovo oggetto dedicato con il compito di mantenere la connessione client-server per tutta la durata del suo collegamento e di occuparsi di ricevere e spedire i messaggi.
 
-## Cosa serve il SocketWorker?
+
+***
+
+**_Cosa serve il SocketWorker?_**
+
+
 Il SocketWorker ha il compito di gestire la connessione di un Client al Server,elaborando il testo ricevuto dai vari Client e inoltrandolo a tutti coloro che sono connessi al Server.
+
 
 Il SocketWorker è l' oggetto che si occupa di servire il client che si è connesso. Verrà generato un Worker per ogni client e successivamente verrà eseguito il Thread personale di ognuno di esso.
 Qunado un Thread viene generato viene lanciato con esso la funzione run() che, dopo essersi connessio mediante il socket può inoltrare il messaggio e aspettare che gli altri lo possano ricevere.
 
+
 NotaBene: E' necessario che ogni Workers vengano registrati in una lista (.addListener)
 
-3) RICEVERE MESSAGGI E INVIARLI
+### **_3) RICEVERE MESSAGGI E INVIARLI_**
+
 Per far ciò devo richiedere l'invio a tutti i workers di inviare il messaggio al proprio client(.sendMessagge). Grazie a questo potranno leggere i vari messaggi(.messaggioReceived).
 
 
+***
 
-###  _IL CLIENT_
+***
+
+
+# _IL CLIENT_
 
 Il client ha solamente il compito di connettersi con il server, di rimanere in attesa di messaggi inviati dal server e, su richiesta dell’utente, deve inviare nuovi messaggi verso il server.
 
