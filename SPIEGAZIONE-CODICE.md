@@ -1,5 +1,7 @@
 **Spiegazione del codice per il realizzamento di una chat TCP**
 
+![1](https://www.google.com/url?sa=i&source=images&cd=&ved=2ahUKEwix28n5pfHmAhWuwAIHHVAnAzsQjRx6BAgBEAQ&url=http%3A%2F%2Fjavadok.altervista.org%2Fclient-server-1%2F&psig=AOvVaw0myGFuoFpjIq1J-qH9-PtB&ust=1578479878648679)
+
 ***
 
 
