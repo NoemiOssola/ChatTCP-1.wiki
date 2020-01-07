@@ -17,12 +17,18 @@ Per la gestione è necessario utilizzare un meccanismo di MultiThread,in modo ta
 
 Il thread con il compito di rimanere in ascolto su una determinata porta in attesa di connessioni da parte di un client; il server, a ogni nuova connessione, provvede a istanziare un nuovo oggetto dedicato con il compito di mantenere la connessione client-server per tutta la durata del suo collegamento e di occuparsi di ricevere e spedire i messaggi.
 
+## Cosa serve il SocketWorker?
+Il SocketWorker ha il compito di gestire la connessione di un Client al Server,elaborando il testo ricevuto dai vari Client e inoltrandolo a tutti coloro che sono connessi al Server.
+
 Il SocketWorker è l' oggetto che si occupa di servire il client che si è connesso. Verrà generato un Worker per ogni client e successivamente verrà eseguito il Thread personale di ognuno di esso.
+Qunado un Thread viene generato viene lanciato con esso la funzione run() che, dopo essersi connessio mediante il socket può inoltrare il messaggio e aspettare che gli altri lo possano ricevere.
 
 NotaBene: E' necessario che ogni Workers vengano registrati in una lista (.addListener)
 
 3) RICEVERE MESSAGGI E INVIARLI
-Per far ciò devo richiedere l'invio a tutti i workers di inviare il messaggio al proprio client. Grazie a questo potranno leggere i vari messaggi.
+Per far ciò devo richiedere l'invio a tutti i workers di inviare il messaggio al proprio client(.sendMessagge). Grazie a questo potranno leggere i vari messaggi(.messaggioReceived).
+
+
 
 
 
