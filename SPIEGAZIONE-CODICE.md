@@ -2,6 +2,27 @@
 
 ### _IL SERVER_
 
+Il server ha il compito di ricevere i vari messaggi dai Client e inoltrarli a tutti, in modo tale che essi possano essere ricevuti da tutti.
+
+
+## Cosa bisognare fare?
+
+1) CREARE IL SERVER 
+Per garantire il funzionamento bisogna specificare il numero di porta, esso identificherà quale servizio il Server mette a disposizione. A tal punto, il Client quando deve accedere accedere ad un determinato servizio dovrà specificare
+
+2) ATTENDERE LE RICHIESTE DI CONNESSIONI DAI VARI CLIENTS.
+Per la gestione è necessario utilizzare un meccanismo di MultiThread,in modo tale da riuscire a gestire tutti i client che vogliono utilizzare la chat e in conseguenza, inviare messaggi. 
+
+**Cosa servono i Thread?**
+
+Il thread con il compito di rimanere in ascolto su una determinata porta in attesa di connessioni da parte di un client; il server, a ogni nuova connessione, provvede a istanziare un nuovo oggetto dedicato con il compito di mantenere la connessione client-server per tutta la durata del suo collegamento e di occuparsi di ricevere e spedire i messaggi.
+
+Il SocketWorker è l' oggetto che si occupa di servire il client che si è connesso. Verrà generato un Worker per ogni client e successivamente verrà eseguito il Thread personale di ognuno di esso.
+
+NotaBene: E' necessario che ogni Worker vengano registrati in una lista (.addListener)
+
+3) RICEVERE MESSAGGI E INVIARLI
+
 
 
 
