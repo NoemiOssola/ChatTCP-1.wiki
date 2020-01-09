@@ -132,8 +132,77 @@ Grazie a questo potranno leggere i vari messaggi.
 
 Il client ha solamente il compito di connettersi con il server, di rimanere in attesa di messaggi inviati dal server e, su richiesta dell’utente, deve inviare nuovi messaggi verso il server.
 
-Per far questo è obbligato a conoscere il numero di porta del server a cui vuole collegarsi, connettersi al socket e inviare il messaggio. E' possibile inoltre chiudere la connessione.
+Per far questo è obbligato a conoscere il numero di porta del server a cui vuole collegarsi, connettersi al socket e inviare il messaggio.
+
+>  String indirizzoStringa = "localhost";
+>         int numeroPorta = 8888;
+
+
+ E' possibile inoltre chiudere la connessione.
+
+> System.out.println("Usa Ctrl-C per terminare, ENTER per spedire la linea di testo.\n");
 
 ## Come funziona il ricevimento?
+ 
+Per la ricezione è necessario utilizzare un ascoltatore
+
+> Ascoltatore l = new Ascoltatore(clientSocket);
+>                 Thread t = new Thread(l);
+>                 t.start();
+
 Per il ricevimento è necessario utilizzare una classe "runnable". Il Client ricevendo il messaggio, lo scriverà sul terminale.
-Per la ricezione è necessario
+
+> class Ascoltatore implements Runnable {
+> private Socket client;
+
+>     Ascoltatore(Socket client) {
+>         this.client = client;
+>         System.out.println("In ascolto con: " + client);
+>     }
+
+>     public void run() {
+
+>         BufferedReader inputSR = null;
+>         try {
+>             inputSR = new BufferedReader(new InputStreamReader(client.getInputStream()));
+>         } catch (IOException e) {
+>             System.out.println("IO Error!!!");
+>             System.exit(-1);
+>         }
+
+>         String testoS = "";
+>         try {
+>             while ((testoS = inputSR.readLine()) != null) {
+>                 System.out.println(testoS);
+>                 if (testoS.contains("-")) {
+>                     client.close();
+>                     System.exit(0);
+>                     break;
+>                 }
+>             }
+>         } catch (IOException e) {
+>             try {
+>                 System.out.println("Connessione terminata dal Server");
+>                 client.close();
+>                 System.exit(-1);
+>             } catch (IOException ex) {
+>                 System.out.println("Errore");
+>                 System.exit(-1);
+>             }
+>         }
+>     }
+> }
+
+Grazie ad esso, si potrà vedere in output tutto ciò che gli altri utenti ci vogliono inviare e in conseguenza, rispondere.
+
+> PrintWriter output = new PrintWriter(clientSocket.getOutputStream(), true);
+
+>             BufferedReader inputSR = new BufferedReader(new InputStreamReader(System.in));
+>             String userInput;
+
+>             System.out.print(">");
+>             while ((userInput = inputSR.readLine()) != null) {
+>                 output.println(userInput);
+>                 System.out.println("Messaggio spedito al server: " + userInput);
+>                 System.out.print(">");
+>             }
