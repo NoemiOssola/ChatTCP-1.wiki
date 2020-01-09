@@ -3,3 +3,5 @@ La **CHAT** permette mediante apposito software una ‘conversazione’ fra più
 **Da che cosa è composta la nostra chat?**
 
 La chat è composta da tre componenti fondamentali: il server, il client, ed il protocollo. In questo esercizio il protocollo utilizzato è quello TCP.
+
+### RISULTATO FINALE
